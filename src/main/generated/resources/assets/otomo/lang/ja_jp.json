@@ -1,8 +1,6 @@
 {
   "entity.otomo.hacchi": "はっち君",
   "entity.otomo.jibashan": "ジバシャン",
-  "item.otomo.hacchi_bell": "はっち君の鈴",
-  "item.otomo.jibashan_bell": "ジバシャンの鈴",
-  "itemGroup.otomo.companions": "お供",
-  "message.otomo.summoned": "%s がやってきた"
+  "message.otomo.summoned": "%s がやってきた",
+  "message.otomo.welcome": "%s がお供になった！"
 }

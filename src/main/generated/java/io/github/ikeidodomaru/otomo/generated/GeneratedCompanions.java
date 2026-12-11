@@ -14,6 +14,8 @@ public final class GeneratedCompanions {
 	public static final double STOP_DISTANCE = 2.0;
 	public static final double TELEPORT_DISTANCE = 12.0;
 	public static final boolean FOLLOW_ACROSS_DIMENSIONS = true;
+	public static final boolean WELCOME_ON_FIRST_JOIN = true;
+	public static final boolean SUMMON_ITEMS = false;
 
 	public static final List<Spec> ALL = List.of(
 		new Spec("jibashan", "cat", 0.6F, 0.9F, 0.7F, 0.3),

@@ -1,8 +1,6 @@
 {
   "entity.otomo.hacchi": "Hacchi",
   "entity.otomo.jibashan": "Jibashan",
-  "item.otomo.hacchi_bell": "Hacchi's Bell",
-  "item.otomo.jibashan_bell": "Jibashan's Bell",
-  "itemGroup.otomo.companions": "Companions",
-  "message.otomo.summoned": "%s has arrived"
+  "message.otomo.summoned": "%s has arrived",
+  "message.otomo.welcome": "%s joined you as a companion!"
 }

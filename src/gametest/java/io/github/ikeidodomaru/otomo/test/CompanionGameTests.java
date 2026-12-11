@@ -121,4 +121,24 @@ public class CompanionGameTests {
 		first.discard();
 		helper.succeed();
 	}
+
+	/** 初めて入ったときに全員が来る。2回目は来ない（増えない）。 */
+	@GameTest(maxTicks = 20)
+	public void welcomeOnlyOnce(GameTestHelper helper) {
+		floor(helper, 0, 7, 0, 7);
+		ServerLevel level = helper.getLevel();
+		var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+		Vec3 p = helper.absoluteVec(new Vec3(3.5, 1.0, 3.5));
+		player.snapTo(p.x, p.y, p.z, 0.0F, 0.0F);
+		List<CompanionEntity> first = Otomo.welcome(level, player);
+		helper.assertTrue(first.size() == Otomo.TYPES.size(), Component.literal("全員来ていない: " + first.size()));
+		for (CompanionEntity companion : first) {
+			helper.assertTrue(companion.isOwnedBy(player), Component.literal("飼い主が設定されない"));
+		}
+		List<CompanionEntity> second = Otomo.welcome(level, player);
+		helper.assertTrue(second.isEmpty(), Component.literal("2回目にも来た"));
+		helper.assertTrue(Otomo.companionsOf(level, player).size() == Otomo.TYPES.size(), Component.literal("数が増えた"));
+		first.forEach(CompanionEntity::discard);
+		helper.succeed();
+	}
 }

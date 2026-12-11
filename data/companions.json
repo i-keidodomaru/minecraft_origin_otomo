@@ -1,5 +1,8 @@
 {
   "_comment": "お供のデータ。ここを書き換えたら python3 tools/generate.py を実行する。形と塗り方は tools/models.py。",
+  "_how_to_get": "welcome_on_first_join: 初めてワールドに入ったとき、全員が1回だけ自動でやってくる（プレイヤーごと・ワールドごと）。summon_items: 呼び出しの鈴をゲームに入れるか。",
+  "welcome_on_first_join": true,
+  "summon_items": false,
   "follow": {
     "_comment": "距離はブロック単位。start より離れたら歩き出し、stop まで近づいたら止まる。teleport 以上離れたらワープする。",
     "start_distance": 3.0,

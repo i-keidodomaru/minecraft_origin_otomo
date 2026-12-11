@@ -58,6 +58,8 @@ def gen_java(data):
         f"\tpublic static final double STOP_DISTANCE = {float(follow['stop_distance'])};",
         f"\tpublic static final double TELEPORT_DISTANCE = {float(follow['teleport_distance'])};",
         f"\tpublic static final boolean FOLLOW_ACROSS_DIMENSIONS = {str(bool(follow['follow_across_dimensions'])).lower()};",
+        f"\tpublic static final boolean WELCOME_ON_FIRST_JOIN = {str(bool(data['welcome_on_first_join'])).lower()};",
+        f"\tpublic static final boolean SUMMON_ITEMS = {str(bool(data['summon_items'])).lower()};",
         "",
         "\tpublic static final List<Spec> ALL = List.of(",
     ]
@@ -130,16 +132,21 @@ def gen_assets(data):
         item = f"{cid}_bell"
         ja[f"entity.{MOD_ID}.{cid}"] = c["name_ja"]
         en[f"entity.{MOD_ID}.{cid}"] = c["name_en"]
+        if not data["summon_items"]:
+            continue
         ja[f"item.{MOD_ID}.{item}"] = c["item_name_ja"]
         en[f"item.{MOD_ID}.{item}"] = c["item_name_en"]
         files[assets / "items" / f"{item}.json"] = dump(
             {"model": {"type": "minecraft:model", "model": f"{MOD_ID}:item/{item}"}})
         files[assets / "models" / "item" / f"{item}.json"] = dump(
             {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD_ID}:item/{item}"}})
-    ja[f"itemGroup.{MOD_ID}.companions"] = "お供"
-    en[f"itemGroup.{MOD_ID}.companions"] = "Companions"
+    if data["summon_items"]:
+        ja[f"itemGroup.{MOD_ID}.companions"] = "お供"
+        en[f"itemGroup.{MOD_ID}.companions"] = "Companions"
     ja[f"message.{MOD_ID}.summoned"] = "%s がやってきた"
     en[f"message.{MOD_ID}.summoned"] = "%s has arrived"
+    ja[f"message.{MOD_ID}.welcome"] = "%s がお供になった！"
+    en[f"message.{MOD_ID}.welcome"] = "%s joined you as a companion!"
     files[assets / "lang" / "ja_jp.json"] = dump(dict(sorted(ja.items())))
     files[assets / "lang" / "en_us.json"] = dump(dict(sorted(en.items())))
     return files
@@ -213,7 +220,8 @@ def gen_textures(data):
     for c in data["companions"]:
         cid = c["id"]
         files[tex / "entity" / f"{cid}.png"] = texture("entity", cid, lambda c=c: entity_texture(c))
-        files[tex / "item" / f"{cid}_bell.png"] = texture("item", f"{cid}_bell", lambda c=c: item_texture(c))
+        if data["summon_items"]:
+            files[tex / "item" / f"{cid}_bell.png"] = texture("item", f"{cid}_bell", lambda c=c: item_texture(c))
     return files
 
 

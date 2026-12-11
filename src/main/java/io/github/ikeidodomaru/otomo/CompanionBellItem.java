@@ -11,7 +11,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
 /**
- * 呼び出しアイテム。右クリックで、使った人を飼い主にしてお供を呼ぶ。
+ * 呼び出しアイテム（companions.json の summon_items が true のときだけゲームに入る）。
+ * 右クリックで、使った人を飼い主にしてお供を呼ぶ。
  * 1人につき各種類1体まで：すでに連れているお供は、呼び直すと手元に来る（2体目は増えない）。
  * アイテムは減らない。
  */
@@ -32,7 +33,10 @@ public class CompanionBellItem extends Item {
 		if (!(level instanceof ServerLevel server)) {
 			return InteractionResult.SUCCESS;
 		}
-		summon(server, player, this.type);
+		CompanionEntity companion = summon(server, player, this.type);
+		if (companion != null) {
+			player.sendOverlayMessage(Component.translatable("message.otomo.summoned", companion.getDisplayName()));
+		}
 		return InteractionResult.SUCCESS_SERVER;
 	}
 
@@ -62,7 +66,6 @@ public class CompanionBellItem extends Item {
 		if (!kept.tryToTeleportToOwner()) {
 			kept.snapTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
 		}
-		player.sendOverlayMessage(Component.translatable("message.otomo.summoned", kept.getDisplayName()));
 		return kept;
 	}
 }
