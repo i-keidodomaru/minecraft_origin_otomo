@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "otomo",
+	"version": "${version}",
+	"name": "Otomo",
+	"description": "プレイヤーについて歩くだけの、絶対に傷つかないお供を追加するMOD。",
+	"authors": [
+		"i-keidodomaru"
+	],
+	"contact": {
+		"sources": "https://github.com/i-keidodomaru/otomo"
+	},
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.ikeidodomaru.otomo.Otomo"
+		],
+		"client": [
+			"io.github.ikeidodomaru.otomo.client.OtomoClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

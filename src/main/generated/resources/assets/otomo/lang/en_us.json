@@ -1,0 +1,8 @@
+{
+  "entity.otomo.companion_a": "Companion A",
+  "entity.otomo.companion_b": "Companion B",
+  "item.otomo.companion_a_bell": "Companion A Bell",
+  "item.otomo.companion_b_bell": "Companion B Bell",
+  "itemGroup.otomo.companions": "Companions",
+  "message.otomo.summoned": "%s has arrived"
+}

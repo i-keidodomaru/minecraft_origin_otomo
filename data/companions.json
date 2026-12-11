@@ -1,0 +1,41 @@
+{
+  "_comment": "お供のデータ。ここを書き換えたら python3 tools/generate.py を実行する。",
+  "follow": {
+    "_comment": "距離はブロック単位。start より離れたら歩き出し、stop まで近づいたら止まる。teleport 以上離れたらワープする。",
+    "start_distance": 3.0,
+    "stop_distance": 2.0,
+    "teleport_distance": 12.0,
+    "follow_across_dimensions": true
+  },
+  "companions": [
+    {
+      "id": "companion_a",
+      "name_ja": "お供その1",
+      "name_en": "Companion A",
+      "item_name_ja": "お供その1の呼び鈴",
+      "item_name_en": "Companion A Bell",
+      "_size": "当たり判定（ブロック）。仮の大きさはオオカミくらい。",
+      "width": 0.6,
+      "height": 0.85,
+      "model_scale": 1.0,
+      "speed": 0.3,
+      "_colors": "仮の見た目の色。画像をもらったら本物のデザインに差し替える。",
+      "body_color": "#E8A44A",
+      "accent_color": "#FFF3DC"
+    },
+    {
+      "id": "companion_b",
+      "name_ja": "お供その2",
+      "name_en": "Companion B",
+      "item_name_ja": "お供その2の呼び鈴",
+      "item_name_en": "Companion B Bell",
+      "_size": "仮の大きさはネコくらい。",
+      "width": 0.5,
+      "height": 0.6,
+      "model_scale": 0.75,
+      "speed": 0.32,
+      "body_color": "#6E7FA8",
+      "accent_color": "#E6ECFA"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "entity.otomo.companion_a": "お供その1",
+  "entity.otomo.companion_b": "お供その2",
+  "item.otomo.companion_a_bell": "お供その1の呼び鈴",
+  "item.otomo.companion_b_bell": "お供その2の呼び鈴",
+  "itemGroup.otomo.companions": "お供",
+  "message.otomo.summoned": "%s がやってきた"
+}
