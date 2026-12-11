@@ -5,7 +5,7 @@
 プレイヤーについて回るだけの「お供」MOBを2体追加する。戦闘には一切関わらず、絶対にダメージを受けない。
 
 - 対象：Minecraft Java版 **26.4**／Fabric（Loader 0.20.1・Fabric API 0.169.3+26.4・Loom 1.19。2026-12-11 に meta.fabricmc.net で確認）
-- ガーデニングMOD（minecraft_garden）とは別の、単独のMOD **otomo**（このリポジトリ）として作る。MOD ID は `otomo`、パッケージは `io.github.ikeidodomaru.otomo`。
+- MOD ID は `otomo`、パッケージは `io.github.ikeidodomaru.otomo`。
 
 ## 仕様
 
@@ -27,7 +27,7 @@
 - 敵対されない：`canBeSeenAsEnemy()` を `false` にする（敵MOBのターゲット候補から外れる）。
 - 追従：オオカミの「飼い主についていく」AIと同じ考え方の自前 Goal を作る。テレポート先は飼い主の周囲で、足元が固く、溶岩・水の中でない場所を探す。
 - 飼い主は UUID で保存する（ワールドを保存・再読み込みしても覚えている）。
-- 数値（ワープ距離・速さ・大きさ）と名前は `data/companions.json` に書き、`tools/generate.py` で Java の定数・翻訳・アイテムモデル・仮テクスチャを `src/main/generated/` に作る（ガーデニングMODと同じデータ駆動の方針）。
+- 数値（ワープ距離・速さ・大きさ）と名前は `data/companions.json` に書き、`tools/generate.py` で Java の定数・翻訳・アイテムモデル・仮テクスチャを `src/main/generated/` に作る（データ駆動）。
 
 ## デザイン（画像をもらった後）
 

@@ -10,7 +10,7 @@
 ## 決まっていること
 
 - Fabric、Minecraft Java版 26.4、Java 25。Fabric のバージョンは推測せず、meta.fabricmc.net / fabricmc.net/develop で確かめてから上げる。
-- ガーデニングMOD（minecraft_garden）とは別の、単独のMOD。MOD ID は `otomo`。
+- MOD ID は `otomo`。
 - データ駆動：お供の数値・名前を変えるときは `data/companions.json` を編集し、`python3 tools/generate.py` で `src/main/generated/` を作り直す。生成されたファイルを手で直さない。
 - 翻訳は `ja_jp` と `en_us` の両方を出す。
 - テクスチャは生成したドット絵。もらった画像はデザインの参考にするだけで、そのまま使わない。手描きにしたいときは `art/textures/` に同じ名前で置くと生成より優先される。
