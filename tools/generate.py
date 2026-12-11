@@ -230,6 +230,17 @@ def validate(data):
             sys.exit(f"companions.json: model {c['model']} は tools/models.py に無い")
         used = {k for p in models.MODELS[c["model"]] for cube in p["cubes"]
                 for _f, _r, colors in models.cube_faces(cube) for row in colors for k in row}
+        owner = {}
+        for p in models.MODELS[c["model"]]:
+            for cube in p["cubes"]:
+                for _f, (u0, v0, fw, fh), _c in models.cube_faces(cube):
+                    for v in range(v0, v0 + fh):
+                        for u in range(u0, u0 + fw):
+                            if not (0 <= u < 64 and 0 <= v < 64):
+                                sys.exit(f"tools/models.py: {c['model']} の {p['name']} がテクスチャ（64×64）からはみ出している")
+                            prev = owner.setdefault((u, v), (p["name"], cube["uv"]))
+                            if prev[1] != cube["uv"]:
+                                sys.exit(f"tools/models.py: {c['model']} の {p['name']} と {prev[0]} のテクスチャが重なっている")
         missing = used - set(c["palette"])
         if missing:
             sys.exit(f"companions.json: {c['id']} の palette に {sorted(missing)} が無い")

@@ -32,50 +32,53 @@ def part(name, pivot, cubes, parent=None):
 # R 赤 / C クリーム / P ピンク / K 目と口 / W 目の光 / L しっぽの先の水色
 
 CAT_FACE = [
-    "RRRRRRRR",
-    "RRRRRRRR",
-    "RWKRRWKR",
-    "RKKRRKKR",
-    "RCCPPCCR",
-    "RCKCCKCR",
-    "RCCKKCCR",
+    "RRRRRRRRRR",
+    "RRRRRRRRRR",
+    "RRWKRRWKRR",
+    "RRKKRRKKRR",
+    "RCCCPPCCCR",
+    "RCCKCCKCCR",
+    "RCCCKKCCCR",
+    "RCCCCCCCCR",
 ]
 
+# ずんぐりむっくり：大きな頭、まるい胴、太くて短い足。
 CAT = [
     part("head", (0, 14, 0), [
-        cube((0, 0), (-4, -7, -3.5, 8, 7, 7), {"all": "R", "bottom": "C", "front": CAT_FACE}),
+        cube((0, 0), (-5, -8, -4, 10, 8, 8), {"all": "R", "bottom": "C", "front": CAT_FACE}),
     ]),
-    part("right_ear", (-2.5, -7, -0.5), [
-        cube((30, 0), (-1, -3, -0.5, 2, 3, 1), {"all": "R", "front": ["RR", "PP", "PP"]}),
+    part("right_ear", (-3, -8, -0.5), [
+        cube((36, 0), (-1.5, -3, -0.5, 3, 3, 1), {"all": "R", "front": ["RRR", "RPR", "PPP"]}),
     ], parent="head"),
-    part("left_ear", (2.5, -7, -0.5), [
-        cube((30, 0), (-1, -3, -0.5, 2, 3, 1), {"all": "R", "front": ["RR", "PP", "PP"]}, mirror=True),
+    part("left_ear", (3, -8, -0.5), [
+        cube((36, 0), (-1.5, -3, -0.5, 3, 3, 1), {"all": "R", "front": ["RRR", "RPR", "PPP"]}, mirror=True),
     ], parent="head"),
     part("body", (0, 14, 0), [
-        cube((0, 15), (-3, 0, -2, 6, 5, 4), {"all": "R", "front": [
-            "RCCCCR",
-            "RCCCCR",
-            "RCCCCR",
-            "RRCCRR",
-            "RRRRRR",
+        cube((0, 16), (-4.5, 0, -3, 9, 6, 6), {"all": "R", "front": [
+            "RRCCCCCRR",
+            "RCCCCCCCR",
+            "RCCCCCCCR",
+            "RCCCCCCCR",
+            "RRCCCCCRR",
+            "RRRRRRRRR",
         ]}),
     ]),
-    part("right_arm", (-4, 14, 0), [
-        cube((8, 25), (-1, 0, -1, 2, 4, 2), {"all": "R", "rows": "RRRC", "bottom": "C"}),
+    part("right_arm", (-5.5, 14.5, 0), [
+        cube((12, 28), (-1, 0, -1, 2, 4, 2), {"all": "R", "rows": "RRRC", "bottom": "C"}),
     ]),
-    part("left_arm", (4, 14, 0), [
-        cube((8, 25), (-1, 0, -1, 2, 4, 2), {"all": "R", "rows": "RRRC", "bottom": "C"}, mirror=True),
+    part("left_arm", (5.5, 14.5, 0), [
+        cube((12, 28), (-1, 0, -1, 2, 4, 2), {"all": "R", "rows": "RRRC", "bottom": "C"}, mirror=True),
     ]),
-    part("right_leg", (-1.5, 19, 0), [
-        cube((0, 25), (-1, 0, -1, 2, 5, 2), {"all": "R", "rows": "RRRRC", "bottom": "C"}),
+    part("right_leg", (-2, 20, 0), [
+        cube((0, 28), (-1.5, 0, -1.5, 3, 4, 3), {"all": "R", "rows": "RRRC", "bottom": "C"}),
     ]),
-    part("left_leg", (1.5, 19, 0), [
-        cube((0, 25), (-1, 0, -1, 2, 5, 2), {"all": "R", "rows": "RRRRC", "bottom": "C"}, mirror=True),
+    part("left_leg", (2, 20, 0), [
+        cube((0, 28), (-1.5, 0, -1.5, 3, 4, 3), {"all": "R", "rows": "RRRC", "bottom": "C"}, mirror=True),
     ]),
     # しっぽは1本。後ろへ出て、上に曲がる。先は水色。
-    part("tail", (0, 18, 2), [
-        cube((40, 0), (-1, -1, 0, 2, 2, 3), {"all": "R"}),
-        cube((40, 6), (-1, -6, 3, 2, 5, 2), {"all": "R", "top": "L", "rows": "LLRRR"}),
+    part("tail", (0, 18, 3), [
+        cube((44, 0), (-1, -1, 0, 2, 2, 3), {"all": "R"}),
+        cube((44, 6), (-1, -6, 3, 2, 5, 2), {"all": "R", "top": "L", "rows": "LLRRR"}),
     ]),
 ]
 
@@ -84,58 +87,61 @@ CAT = [
 # T タキシードの黒 / S シャツの白 / N 蝶ネクタイの紺
 
 BEE_FACE = [
-    "YYYYYYYY",
-    "YYYYYYYY",
-    "YWKYYWKY",
-    "YKKYYKKY",
-    "YPYYYYPY",
-    "YYKYYKYY",
-    "YYYKKYYY",
+    "YYYYYYYYYY",
+    "YYYYYYYYYY",
+    "YYWKYYWKYY",
+    "YYKKYYKKYY",
+    "YPPYYYYPPY",
+    "YYYKYYKYYY",
+    "YYYYKKYYYY",
+    "YYYYYYYYYY",
 ]
 
+# ずんぐりむっくり：大きな頭、まるい胴、太くて短い足。
 BEE = [
     part("head", (0, 14, 0), [
-        cube((0, 0), (-4, -7, -3.5, 8, 7, 7), {"all": "Y", "front": BEE_FACE}),
+        cube((0, 0), (-5, -8, -4, 10, 8, 8), {"all": "Y", "front": BEE_FACE}),
     ]),
-    part("right_antenna", (-2, -7, 0), [
-        cube((30, 0), (-0.5, -3, -0.5, 1, 3, 1), {"all": "K"}),
-        cube((34, 0), (-1, -5, -1, 2, 2, 2), {"all": "O"}),
+    part("right_antenna", (-2.5, -8, 0), [
+        cube((36, 0), (-0.5, -3, -0.5, 1, 3, 1), {"all": "K"}),
+        cube((40, 0), (-1, -5, -1, 2, 2, 2), {"all": "O"}),
     ], parent="head"),
-    part("left_antenna", (2, -7, 0), [
-        cube((30, 0), (-0.5, -3, -0.5, 1, 3, 1), {"all": "K"}, mirror=True),
-        cube((34, 0), (-1, -5, -1, 2, 2, 2), {"all": "O"}, mirror=True),
+    part("left_antenna", (2.5, -8, 0), [
+        cube((36, 0), (-0.5, -3, -0.5, 1, 3, 1), {"all": "K"}, mirror=True),
+        cube((40, 0), (-1, -5, -1, 2, 2, 2), {"all": "O"}, mirror=True),
     ], parent="head"),
     part("body", (0, 14, 0), [
-        # タキシード（上の4段）。すそから下は、しま模様の胴が見える。
-        cube((0, 15), (-3, 0, -2.5, 6, 6, 5), {"all": "T", "rows": "TTTTBY", "bottom": "Y", "front": [
-            "TSNNST",
-            "TTSSTT",
-            "TTSSTT",
-            "TTTTTT",
-            "BBBBBB",
-            "YYYYYY",
+        # タキシード（上の5段）。すそから下は、しま模様の胴が見える。
+        cube((0, 16), (-4.5, 0, -3, 9, 7, 6), {"all": "T", "rows": "TTTTTBY", "bottom": "Y", "front": [
+            "TTSNNNSTT",
+            "TTTSSSTTT",
+            "TTTSSSTTT",
+            "TTTTSTTTT",
+            "TTTTTTTTT",
+            "BBBBBBBBB",
+            "YYYYYYYYY",
         ]}),
     ]),
-    part("right_wing", (-1, 1, 2.5), [
-        cube((32, 8), (-4, -2, 0, 4, 4, 1), {"all": "L"}),
+    part("right_wing", (-1.5, 1.5, 3), [
+        cube((36, 8), (-4, -2, 0, 4, 4, 1), {"all": "L"}),
     ], parent="body"),
-    part("left_wing", (1, 1, 2.5), [
-        cube((32, 8), (0, -2, 0, 4, 4, 1), {"all": "L"}, mirror=True),
+    part("left_wing", (1.5, 1.5, 3), [
+        cube((36, 8), (0, -2, 0, 4, 4, 1), {"all": "L"}, mirror=True),
     ], parent="body"),
-    part("tail", (0, 5, 2.5), [
-        cube((44, 8), (-0.5, -0.5, 0, 1, 1, 1), {"all": "B"}),
+    part("tail", (0, 5.5, 3), [
+        cube((48, 0), (-0.5, -0.5, 0, 1, 1, 1), {"all": "B"}),
     ], parent="body"),
-    part("right_arm", (-4, 15, 0), [
-        cube((22, 15), (-1, 0, -1, 2, 3, 2), {"all": "T", "rows": "TTY", "bottom": "Y"}),
+    part("right_arm", (-5.5, 15, 0), [
+        cube((12, 29), (-1, 0, -1, 2, 3, 2), {"all": "T", "rows": "TTY", "bottom": "Y"}),
     ]),
-    part("left_arm", (4, 15, 0), [
-        cube((22, 15), (-1, 0, -1, 2, 3, 2), {"all": "T", "rows": "TTY", "bottom": "Y"}, mirror=True),
+    part("left_arm", (5.5, 15, 0), [
+        cube((12, 29), (-1, 0, -1, 2, 3, 2), {"all": "T", "rows": "TTY", "bottom": "Y"}, mirror=True),
     ]),
-    part("right_leg", (-1.5, 20, 0), [
-        cube((22, 21), (-1, 0, -1, 2, 4, 2), {"all": "Y", "rows": "YYYB", "bottom": "B"}),
+    part("right_leg", (-2, 21, 0), [
+        cube((0, 29), (-1.5, 0, -1.5, 3, 3, 3), {"all": "Y", "rows": "YYB", "bottom": "B"}),
     ]),
-    part("left_leg", (1.5, 20, 0), [
-        cube((22, 21), (-1, 0, -1, 2, 4, 2), {"all": "Y", "rows": "YYYB", "bottom": "B"}, mirror=True),
+    part("left_leg", (2, 21, 0), [
+        cube((0, 29), (-1.5, 0, -1.5, 3, 3, 3), {"all": "Y", "rows": "YYB", "bottom": "B"}, mirror=True),
     ]),
 ]
 

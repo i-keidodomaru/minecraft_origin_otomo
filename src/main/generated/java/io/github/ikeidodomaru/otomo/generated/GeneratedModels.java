@@ -18,48 +18,48 @@ public final class GeneratedModels {
 	public static final Map<String, List<Part>> MODELS = Map.of(
 		"cat", List.of(
 			new Part("head", null, 0.0F, 14.0F, 0.0F, List.of(
-					new Cube(0, 0, -4.0F, -7.0F, -3.5F, 8.0F, 7.0F, 7.0F, false))),
-			new Part("right_ear", "head", -2.5F, -7.0F, -0.5F, List.of(
-					new Cube(30, 0, -1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F, false))),
-			new Part("left_ear", "head", 2.5F, -7.0F, -0.5F, List.of(
-					new Cube(30, 0, -1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F, true))),
+					new Cube(0, 0, -5.0F, -8.0F, -4.0F, 10.0F, 8.0F, 8.0F, false))),
+			new Part("right_ear", "head", -3.0F, -8.0F, -0.5F, List.of(
+					new Cube(36, 0, -1.5F, -3.0F, -0.5F, 3.0F, 3.0F, 1.0F, false))),
+			new Part("left_ear", "head", 3.0F, -8.0F, -0.5F, List.of(
+					new Cube(36, 0, -1.5F, -3.0F, -0.5F, 3.0F, 3.0F, 1.0F, true))),
 			new Part("body", null, 0.0F, 14.0F, 0.0F, List.of(
-					new Cube(0, 15, -3.0F, 0.0F, -2.0F, 6.0F, 5.0F, 4.0F, false))),
-			new Part("right_arm", null, -4.0F, 14.0F, 0.0F, List.of(
-					new Cube(8, 25, -1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, false))),
-			new Part("left_arm", null, 4.0F, 14.0F, 0.0F, List.of(
-					new Cube(8, 25, -1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, true))),
-			new Part("right_leg", null, -1.5F, 19.0F, 0.0F, List.of(
-					new Cube(0, 25, -1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F, false))),
-			new Part("left_leg", null, 1.5F, 19.0F, 0.0F, List.of(
-					new Cube(0, 25, -1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F, true))),
-			new Part("tail", null, 0.0F, 18.0F, 2.0F, List.of(
-					new Cube(40, 0, -1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 3.0F, false),
-					new Cube(40, 6, -1.0F, -6.0F, 3.0F, 2.0F, 5.0F, 2.0F, false)))),
+					new Cube(0, 16, -4.5F, 0.0F, -3.0F, 9.0F, 6.0F, 6.0F, false))),
+			new Part("right_arm", null, -5.5F, 14.5F, 0.0F, List.of(
+					new Cube(12, 28, -1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, false))),
+			new Part("left_arm", null, 5.5F, 14.5F, 0.0F, List.of(
+					new Cube(12, 28, -1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, true))),
+			new Part("right_leg", null, -2.0F, 20.0F, 0.0F, List.of(
+					new Cube(0, 28, -1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F, false))),
+			new Part("left_leg", null, 2.0F, 20.0F, 0.0F, List.of(
+					new Cube(0, 28, -1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F, true))),
+			new Part("tail", null, 0.0F, 18.0F, 3.0F, List.of(
+					new Cube(44, 0, -1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 3.0F, false),
+					new Cube(44, 6, -1.0F, -6.0F, 3.0F, 2.0F, 5.0F, 2.0F, false)))),
 		"bee", List.of(
 			new Part("head", null, 0.0F, 14.0F, 0.0F, List.of(
-					new Cube(0, 0, -4.0F, -7.0F, -3.5F, 8.0F, 7.0F, 7.0F, false))),
-			new Part("right_antenna", "head", -2.0F, -7.0F, 0.0F, List.of(
-					new Cube(30, 0, -0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F, false),
-					new Cube(34, 0, -1.0F, -5.0F, -1.0F, 2.0F, 2.0F, 2.0F, false))),
-			new Part("left_antenna", "head", 2.0F, -7.0F, 0.0F, List.of(
-					new Cube(30, 0, -0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F, true),
-					new Cube(34, 0, -1.0F, -5.0F, -1.0F, 2.0F, 2.0F, 2.0F, true))),
+					new Cube(0, 0, -5.0F, -8.0F, -4.0F, 10.0F, 8.0F, 8.0F, false))),
+			new Part("right_antenna", "head", -2.5F, -8.0F, 0.0F, List.of(
+					new Cube(36, 0, -0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F, false),
+					new Cube(40, 0, -1.0F, -5.0F, -1.0F, 2.0F, 2.0F, 2.0F, false))),
+			new Part("left_antenna", "head", 2.5F, -8.0F, 0.0F, List.of(
+					new Cube(36, 0, -0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F, true),
+					new Cube(40, 0, -1.0F, -5.0F, -1.0F, 2.0F, 2.0F, 2.0F, true))),
 			new Part("body", null, 0.0F, 14.0F, 0.0F, List.of(
-					new Cube(0, 15, -3.0F, 0.0F, -2.5F, 6.0F, 6.0F, 5.0F, false))),
-			new Part("right_wing", "body", -1.0F, 1.0F, 2.5F, List.of(
-					new Cube(32, 8, -4.0F, -2.0F, 0.0F, 4.0F, 4.0F, 1.0F, false))),
-			new Part("left_wing", "body", 1.0F, 1.0F, 2.5F, List.of(
-					new Cube(32, 8, 0.0F, -2.0F, 0.0F, 4.0F, 4.0F, 1.0F, true))),
-			new Part("tail", "body", 0.0F, 5.0F, 2.5F, List.of(
-					new Cube(44, 8, -0.5F, -0.5F, 0.0F, 1.0F, 1.0F, 1.0F, false))),
-			new Part("right_arm", null, -4.0F, 15.0F, 0.0F, List.of(
-					new Cube(22, 15, -1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F, false))),
-			new Part("left_arm", null, 4.0F, 15.0F, 0.0F, List.of(
-					new Cube(22, 15, -1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F, true))),
-			new Part("right_leg", null, -1.5F, 20.0F, 0.0F, List.of(
-					new Cube(22, 21, -1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, false))),
-			new Part("left_leg", null, 1.5F, 20.0F, 0.0F, List.of(
-					new Cube(22, 21, -1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F, true))))
+					new Cube(0, 16, -4.5F, 0.0F, -3.0F, 9.0F, 7.0F, 6.0F, false))),
+			new Part("right_wing", "body", -1.5F, 1.5F, 3.0F, List.of(
+					new Cube(36, 8, -4.0F, -2.0F, 0.0F, 4.0F, 4.0F, 1.0F, false))),
+			new Part("left_wing", "body", 1.5F, 1.5F, 3.0F, List.of(
+					new Cube(36, 8, 0.0F, -2.0F, 0.0F, 4.0F, 4.0F, 1.0F, true))),
+			new Part("tail", "body", 0.0F, 5.5F, 3.0F, List.of(
+					new Cube(48, 0, -0.5F, -0.5F, 0.0F, 1.0F, 1.0F, 1.0F, false))),
+			new Part("right_arm", null, -5.5F, 15.0F, 0.0F, List.of(
+					new Cube(12, 29, -1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F, false))),
+			new Part("left_arm", null, 5.5F, 15.0F, 0.0F, List.of(
+					new Cube(12, 29, -1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F, true))),
+			new Part("right_leg", null, -2.0F, 21.0F, 0.0F, List.of(
+					new Cube(0, 29, -1.5F, 0.0F, -1.5F, 3.0F, 3.0F, 3.0F, false))),
+			new Part("left_leg", null, 2.0F, 21.0F, 0.0F, List.of(
+					new Cube(0, 29, -1.5F, 0.0F, -1.5F, 3.0F, 3.0F, 3.0F, true))))
 	);
 }
