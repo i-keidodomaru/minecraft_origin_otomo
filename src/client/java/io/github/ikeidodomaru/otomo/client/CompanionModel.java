@@ -1,6 +1,9 @@
 package io.github.ikeidodomaru.otomo.client;
 
 import io.github.ikeidodomaru.otomo.Otomo;
+import io.github.ikeidodomaru.otomo.generated.GeneratedModels;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -11,73 +14,98 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
+import org.jspecify.annotations.Nullable;
 
 /**
- * 仮の見た目：頭・鼻先・耳・胴・4本足・しっぽの小さな四つ足。
- * 画像をもらってデザインが決まったら、キャラごとのモデルに差し替える。
- * テクスチャの展開図は tools/generate.py の entity_texture と合わせてある。
+ * お供のモデル。形は tools/models.py から生成した GeneratedModels で決まる。
+ * 部品の名前で動きを付ける（ある部品だけ動く）。
  */
 public class CompanionModel extends EntityModel<LivingEntityRenderState> {
-	public static final ModelLayerLocation LAYER = new ModelLayerLocation(Otomo.id("companion"), "main");
+	private final Map<String, ModelPart> parts = new HashMap<>();
 
-	private final ModelPart head;
-	private final ModelPart tail;
-	private final ModelPart rightHindLeg;
-	private final ModelPart leftHindLeg;
-	private final ModelPart rightFrontLeg;
-	private final ModelPart leftFrontLeg;
-
-	public CompanionModel(ModelPart root) {
+	public CompanionModel(ModelPart root, String model) {
 		super(root);
-		this.head = root.getChild("head");
-		this.tail = root.getChild("tail");
-		this.rightHindLeg = root.getChild("right_hind_leg");
-		this.leftHindLeg = root.getChild("left_hind_leg");
-		this.rightFrontLeg = root.getChild("right_front_leg");
-		this.leftFrontLeg = root.getChild("left_front_leg");
+		for (GeneratedModels.Part part : GeneratedModels.MODELS.get(model)) {
+			ModelPart parent = part.parent() == null ? root : this.parts.get(part.parent());
+			this.parts.put(part.name(), parent.getChild(part.name()));
+		}
 	}
 
-	public static LayerDefinition createBodyLayer() {
+	public static ModelLayerLocation layer(String model) {
+		return new ModelLayerLocation(Otomo.id(model), "main");
+	}
+
+	public static LayerDefinition createLayer(String model) {
 		MeshDefinition mesh = new MeshDefinition();
-		PartDefinition root = mesh.getRoot();
-		// 地面は y=24。足の長さ4、胴の高さ5。
-		PartDefinition head = root.addOrReplaceChild("head",
-				CubeListBuilder.create()
-						.texOffs(0, 0).addBox(-3.0F, -4.0F, -5.0F, 6.0F, 6.0F, 5.0F)
-						.texOffs(22, 0).addBox(-1.5F, -0.5F, -7.0F, 3.0F, 2.0F, 2.0F),
-				PartPose.offset(0.0F, 16.0F, -4.0F));
-		head.addOrReplaceChild("right_ear",
-				CubeListBuilder.create().texOffs(0, 12).addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
-				PartPose.offset(-2.0F, -4.0F, -2.0F));
-		head.addOrReplaceChild("left_ear",
-				CubeListBuilder.create().texOffs(0, 12).mirror().addBox(-1.0F, -2.0F, -0.5F, 2.0F, 2.0F, 1.0F),
-				PartPose.offset(2.0F, -4.0F, -2.0F));
-		root.addOrReplaceChild("body",
-				CubeListBuilder.create().texOffs(0, 16).addBox(-3.0F, -5.0F, -4.5F, 6.0F, 5.0F, 9.0F),
-				PartPose.offset(0.0F, 20.0F, 0.0F));
-		root.addOrReplaceChild("tail",
-				CubeListBuilder.create().texOffs(32, 24).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 5.0F),
-				PartPose.offsetAndRotation(0.0F, 16.5F, 4.5F, -0.5F, 0.0F, 0.0F));
-		CubeListBuilder leg = CubeListBuilder.create().texOffs(32, 16).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 2.0F);
-		root.addOrReplaceChild("right_hind_leg", leg, PartPose.offset(-2.0F, 20.0F, 3.5F));
-		root.addOrReplaceChild("left_hind_leg", leg, PartPose.offset(2.0F, 20.0F, 3.5F));
-		root.addOrReplaceChild("right_front_leg", leg, PartPose.offset(-2.0F, 20.0F, -3.5F));
-		root.addOrReplaceChild("left_front_leg", leg, PartPose.offset(2.0F, 20.0F, -3.5F));
+		Map<String, PartDefinition> defined = new HashMap<>();
+		for (GeneratedModels.Part part : GeneratedModels.MODELS.get(model)) {
+			CubeListBuilder cubes = CubeListBuilder.create();
+			for (GeneratedModels.Cube c : part.cubes()) {
+				cubes.texOffs(c.u(), c.v()).mirror(c.mirror()).addBox(c.x(), c.y(), c.z(), c.width(), c.height(), c.depth());
+			}
+			PartDefinition parent = part.parent() == null ? mesh.getRoot() : defined.get(part.parent());
+			defined.put(part.name(), parent.addOrReplaceChild(part.name(), cubes,
+					PartPose.offset(part.pivotX(), part.pivotY(), part.pivotZ())));
+		}
 		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	private @Nullable ModelPart part(String name) {
+		return this.parts.get(name);
 	}
 
 	@Override
 	public void setupAnim(LivingEntityRenderState state) {
 		super.setupAnim(state);
-		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
-		this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
 		float pos = state.walkAnimationPos;
 		float speed = state.walkAnimationSpeed;
-		this.rightHindLeg.xRot = Mth.cos(pos * 0.6662F) * 1.4F * speed;
-		this.leftHindLeg.xRot = Mth.cos(pos * 0.6662F + Mth.PI) * 1.4F * speed;
-		this.rightFrontLeg.xRot = Mth.cos(pos * 0.6662F + Mth.PI) * 1.4F * speed;
-		this.leftFrontLeg.xRot = Mth.cos(pos * 0.6662F) * 1.4F * speed;
-		// しっぽは歩くと左右にゆれ、止まっていてもゆっくりゆれる。
-		this.tail.yRot = Mth.cos(pos * 0.6662F) * 0.6F * speed + Mth.sin(state.ageInTicks * 0.1F) * 0.15F;
+		float age = state.ageInTicks;
+		float swing = Mth.cos(pos * 0.6662F) * 1.2F * speed;
+
+		ModelPart head = this.part("head");
+		if (head != null) {
+			head.xRot = state.xRot * Mth.DEG_TO_RAD;
+			head.yRot = state.yRot * Mth.DEG_TO_RAD;
+		}
+		this.rotateX("right_leg", swing);
+		this.rotateX("left_leg", -swing);
+		this.rotateX("right_arm", -swing * 0.8F);
+		this.rotateX("left_arm", swing * 0.8F);
+
+		// しっぽ：歩くと大きく、止まっていてもゆっくり左右にゆれる。
+		ModelPart tail = this.part("tail");
+		if (tail != null) {
+			tail.yRot = swing * 0.5F + Mth.sin(age * 0.1F) * 0.25F;
+		}
+		// 羽：いつもぱたぱた動く。歩くと速くなる。
+		float flap = Mth.sin(age * (1.2F + speed)) * 0.5F;
+		ModelPart rightWing = this.part("right_wing");
+		if (rightWing != null) {
+			rightWing.yRot = 0.35F + flap;
+		}
+		ModelPart leftWing = this.part("left_wing");
+		if (leftWing != null) {
+			leftWing.yRot = -0.35F - flap;
+		}
+		// 触角・耳：少しだけゆれる。
+		float bob = Mth.sin(age * 0.15F) * 0.08F;
+		this.rotateZ("right_antenna", -bob);
+		this.rotateZ("left_antenna", bob);
+		this.rotateZ("right_ear", -bob * 0.5F);
+		this.rotateZ("left_ear", bob * 0.5F);
+	}
+
+	private void rotateX(String name, float angle) {
+		ModelPart part = this.part(name);
+		if (part != null) {
+			part.xRot = angle;
+		}
+	}
+
+	private void rotateZ(String name, float angle) {
+		ModelPart part = this.part(name);
+		if (part != null) {
+			part.zRot = angle;
+		}
 	}
 }

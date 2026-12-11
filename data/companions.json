@@ -1,5 +1,5 @@
 {
-  "_comment": "お供のデータ。ここを書き換えたら python3 tools/generate.py を実行する。",
+  "_comment": "お供のデータ。ここを書き換えたら python3 tools/generate.py を実行する。形と塗り方は tools/models.py。",
   "follow": {
     "_comment": "距離はブロック単位。start より離れたら歩き出し、stop まで近づいたら止まる。teleport 以上離れたらワープする。",
     "start_distance": 3.0,
@@ -9,33 +9,50 @@
   },
   "companions": [
     {
-      "id": "companion_a",
-      "name_ja": "お供その1",
-      "name_en": "Companion A",
-      "item_name_ja": "お供その1の呼び鈴",
-      "item_name_en": "Companion A Bell",
-      "_size": "当たり判定（ブロック）。仮の大きさはオオカミくらい。",
+      "id": "jibashan",
+      "name_ja": "ジバシャン",
+      "name_en": "Jibashan",
+      "item_name_ja": "ジバシャンの鈴",
+      "item_name_en": "Jibashan's Bell",
+      "_design": "赤い猫（オリジナルデザイン）。二本足で歩く。しっぽは1本で先がクリーム色。",
+      "model": "cat",
+      "_size": "当たり判定（ブロック）。見た目の高さは約0.9ブロック。",
       "width": 0.6,
-      "height": 0.85,
-      "model_scale": 1.0,
+      "height": 0.9,
+      "model_scale": 0.7,
       "speed": 0.3,
-      "_colors": "仮の見た目の色。画像をもらったら本物のデザインに差し替える。",
-      "body_color": "#E8A44A",
-      "accent_color": "#FFF3DC"
+      "palette": {
+        "R": "#E2474B",
+        "C": "#FFF1DC",
+        "P": "#F59AB0",
+        "K": "#2B2024",
+        "W": "#FFFFFF"
+      },
+      "icon": {"body": "R", "accent": "C"}
     },
     {
-      "id": "companion_b",
-      "name_ja": "お供その2",
-      "name_en": "Companion B",
-      "item_name_ja": "お供その2の呼び鈴",
-      "item_name_en": "Companion B Bell",
-      "_size": "仮の大きさはネコくらい。",
-      "width": 0.5,
-      "height": 0.6,
-      "model_scale": 0.75,
-      "speed": 0.32,
-      "body_color": "#6E7FA8",
-      "accent_color": "#E6ECFA"
+      "id": "hacchi",
+      "name_ja": "はっち君",
+      "name_en": "Hacchi",
+      "item_name_ja": "はっち君の鈴",
+      "item_name_en": "Hacchi's Bell",
+      "_design": "黄色い蜂（オリジナルデザイン）。丸い頭に触角、胴にしま模様、背中に小さな羽。",
+      "model": "bee",
+      "_size": "見た目の高さは約0.85ブロック。",
+      "width": 0.55,
+      "height": 0.85,
+      "model_scale": 0.65,
+      "speed": 0.28,
+      "palette": {
+        "Y": "#F2DC3C",
+        "B": "#6B4A2B",
+        "K": "#2B2024",
+        "W": "#FFFFFF",
+        "P": "#F7A59A",
+        "O": "#F4A261",
+        "L": "#CFEAF5"
+      },
+      "icon": {"body": "Y", "accent": "B"}
     }
   ]
 }

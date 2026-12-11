@@ -1,4 +1,4 @@
-"""data/companions.json から、お供の Java 定数・翻訳・アイテムモデル・仮テクスチャを作る。
+"""data/companions.json と tools/models.py から、お供の Java 定数・モデル・翻訳・アイテムモデル・テクスチャを作る。
 
 使い方:
     python3 tools/generate.py          # 生成する
@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import models  # noqa: E402
 import png  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,7 +51,7 @@ def gen_java(data):
         "\tprivate GeneratedCompanions() {",
         "\t}",
         "",
-        "\tpublic record Spec(String id, float width, float height, float modelScale, double speed) {",
+        "\tpublic record Spec(String id, String model, float width, float height, float modelScale, double speed) {",
         "\t}",
         "",
         f"\tpublic static final double START_DISTANCE = {float(follow['start_distance'])};",
@@ -63,12 +64,54 @@ def gen_java(data):
     specs = []
     for c in data["companions"]:
         specs.append(
-            f"\t\tnew Spec(\"{c['id']}\", {java_float(c['width'])}, {java_float(c['height'])}, "
+            f"\t\tnew Spec(\"{c['id']}\", \"{c['model']}\", {java_float(c['width'])}, {java_float(c['height'])}, "
             f"{java_float(c['model_scale'])}, {float(c['speed'])})"
         )
     lines.append(",\n".join(specs))
     lines += ["\t);", "}", ""]
     path = OUT / "java" / Path(*PACKAGE.split(".")) / "GeneratedCompanions.java"
+    return {path: "\n".join(lines).encode()}
+
+
+def gen_models_java():
+    """tools/models.py の形を、クライアントがモデルを組み立てるためのデータにする。"""
+    lines = [
+        f"package {PACKAGE};",
+        "",
+        "import java.util.List;",
+        "import java.util.Map;",
+        "",
+        "/** tools/generate.py が tools/models.py から生成する。手で編集しない。 */",
+        "public final class GeneratedModels {",
+        "\tprivate GeneratedModels() {",
+        "\t}",
+        "",
+        "\tpublic record Cube(int u, int v, float x, float y, float z, float width, float height, float depth, boolean mirror) {",
+        "\t}",
+        "",
+        "\t/** parent が null なら根元の部品。親は必ず子より前に並ぶ。 */",
+        "\tpublic record Part(String name, String parent, float pivotX, float pivotY, float pivotZ, List<Cube> cubes) {",
+        "\t}",
+        "",
+        "\tpublic static final Map<String, List<Part>> MODELS = Map.of(",
+    ]
+    entries = []
+    for name, model in models.MODELS.items():
+        parts = []
+        for p in model:
+            cubes = ",\n".join(
+                "\t\t\t\t\tnew Cube({u}, {v}, {box}, {mirror})".format(
+                    u=c["uv"][0], v=c["uv"][1],
+                    box=", ".join(java_float(n) for n in c["box"]),
+                    mirror=str(c["mirror"]).lower())
+                for c in p["cubes"])
+            parent = f'"{p["parent"]}"' if p["parent"] else "null"
+            pivot = ", ".join(java_float(n) for n in p["pivot"])
+            parts.append(f'\t\t\tnew Part("{p["name"]}", {parent}, {pivot}, List.of(\n{cubes}))')
+        entries.append(f'\t\t"{name}", List.of(\n' + ",\n".join(parts) + ")")
+    lines.append(",\n".join(entries))
+    lines += ["\t);", "}", ""]
+    path = OUT / "java" / Path(*PACKAGE.split(".")) / "GeneratedModels.java"
     return {path: "\n".join(lines).encode()}
 
 
@@ -108,42 +151,16 @@ def blank(w, h):
     return [[(0, 0, 0, 0) for _ in range(w)] for _ in range(h)]
 
 
-def fill(img, u0, v0, u1, v1, rgb):
-    for v in range(v0, v1):
-        for u in range(u0, u1):
-            img[v][u] = (*rgb, 255)
-
-
-def box_faces(img, u, v, w, h, d, side, top, bottom=None, front=None):
-    """Minecraft の箱の展開図（texOffs(u, v), 大きさ w×h×d）を塗る。"""
-    bottom = bottom or side
-    front = front or side
-    fill(img, u + d, v, u + d + w, v + d, top)                      # 上
-    fill(img, u + d + w, v, u + d + 2 * w, v + d, bottom)           # 下
-    fill(img, u, v + d, u + d, v + d + h, side)                     # 右
-    fill(img, u + d, v + d, u + d + w, v + d + h, front)            # 前
-    fill(img, u + d + w, v + d, u + 2 * d + w, v + d + h, side)     # 左
-    fill(img, u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h, side)  # 後ろ
-
-
 def entity_texture(c):
-    """CompanionModel の展開図に合わせた 64×64 の仮テクスチャ。"""
-    body = hex_rgb(c["body_color"])
-    accent = hex_rgb(c["accent_color"])
-    top = shade(body, 1.1)
-    dark = shade(body, 0.8)
-    eye = (34, 28, 30)
+    """tools/models.py の塗り方と companions.json の palette から 64×64 のテクスチャを作る。"""
+    palette = {k: hex_rgb(v) for k, v in c["palette"].items()}
     img = blank(64, 64)
-    box_faces(img, 0, 0, 6, 6, 5, body, top, front=body)          # 頭
-    img[5 + 3][5 + 1] = (*eye, 255)                               # 目（前の面の中）
-    img[5 + 3][5 + 4] = (*eye, 255)
-    box_faces(img, 22, 0, 3, 2, 2, accent, accent)                # 鼻先
-    img[2][22 + 2 + 1] = (*eye, 255)                              # 鼻
-    box_faces(img, 0, 12, 2, 2, 1, dark, dark)                    # 耳
-    box_faces(img, 0, 16, 6, 5, 9, body, top, bottom=accent)      # 胴
-    box_faces(img, 32, 16, 2, 4, 2, dark, dark, bottom=shade(body, 0.6))  # 足
-    box_faces(img, 32, 24, 2, 2, 5, body, top)                    # しっぽ
-    fill(img, 32 + 2 * 5 + 2, 24 + 5, 32 + 2 * 5 + 4, 24 + 7, accent)  # しっぽの先（後ろの面）
+    for p in models.MODELS[c["model"]]:
+        for cube in p["cubes"]:
+            for _face, (u0, v0, fw, fh), colors in models.cube_faces(cube):
+                for dy, row in enumerate(colors):
+                    for dx, key in enumerate(row):
+                        img[v0 + dy][u0 + dx] = (*palette[key], 255)
     return png.encode_rgba(64, 64, img)
 
 
@@ -168,8 +185,8 @@ BELL = [
 
 
 def item_texture(c):
-    body = hex_rgb(c["body_color"])
-    accent = hex_rgb(c["accent_color"])
+    body = hex_rgb(c["palette"][c["icon"]["body"]])
+    accent = hex_rgb(c["palette"][c["icon"]["accent"]])
     palette = {
         "o": shade(body, 0.45),
         "B": body,
@@ -209,6 +226,13 @@ def validate(data):
     for c in data["companions"]:
         if not c["id"].replace("_", "").isalnum() or c["id"] != c["id"].lower():
             sys.exit(f"companions.json: id は英小文字・数字・_ だけにする: {c['id']}")
+        if c["model"] not in models.MODELS:
+            sys.exit(f"companions.json: model {c['model']} は tools/models.py に無い")
+        used = {k for p in models.MODELS[c["model"]] for cube in p["cubes"]
+                for _f, _r, colors in models.cube_faces(cube) for row in colors for k in row}
+        missing = used - set(c["palette"])
+        if missing:
+            sys.exit(f"companions.json: {c['id']} の palette に {sorted(missing)} が無い")
 
 
 def main():
@@ -216,6 +240,7 @@ def main():
     validate(data)
     files = {}
     files.update(gen_java(data))
+    files.update(gen_models_java())
     files.update(gen_assets(data))
     files.update(gen_textures(data))
 

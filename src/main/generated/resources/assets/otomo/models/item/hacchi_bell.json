@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "otomo:item/companion_a_bell"
+    "layer0": "otomo:item/hacchi_bell"
   }
 }

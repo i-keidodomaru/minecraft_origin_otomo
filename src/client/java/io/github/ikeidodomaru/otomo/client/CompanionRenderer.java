@@ -14,7 +14,7 @@ public class CompanionRenderer extends MobRenderer<CompanionEntity, LivingEntity
 	private final float scale;
 
 	public CompanionRenderer(EntityRendererProvider.Context context, GeneratedCompanions.Spec spec) {
-		super(context, new CompanionModel(context.bakeLayer(CompanionModel.LAYER)), 0.4F * spec.modelScale());
+		super(context, new CompanionModel(context.bakeLayer(CompanionModel.layer(spec.model())), spec.model()), 0.4F * spec.modelScale());
 		this.texture = Otomo.id("textures/entity/" + spec.id() + ".png");
 		this.scale = spec.modelScale();
 	}

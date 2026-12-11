@@ -7,7 +7,7 @@ public final class GeneratedCompanions {
 	private GeneratedCompanions() {
 	}
 
-	public record Spec(String id, float width, float height, float modelScale, double speed) {
+	public record Spec(String id, String model, float width, float height, float modelScale, double speed) {
 	}
 
 	public static final double START_DISTANCE = 3.0;
@@ -16,7 +16,7 @@ public final class GeneratedCompanions {
 	public static final boolean FOLLOW_ACROSS_DIMENSIONS = true;
 
 	public static final List<Spec> ALL = List.of(
-		new Spec("companion_a", 0.6F, 0.85F, 1.0F, 0.3),
-		new Spec("companion_b", 0.5F, 0.6F, 0.75F, 0.32)
+		new Spec("jibashan", "cat", 0.6F, 0.9F, 0.7F, 0.3),
+		new Spec("hacchi", "bee", 0.55F, 0.85F, 0.65F, 0.28)
 	);
 }
